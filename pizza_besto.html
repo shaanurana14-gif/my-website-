@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151515">
+<title>Pizza Besto | Taste the Happiness</title>
+<style>
+:root{--red:#e6392e;--orange:#ff8a24;--ink:#171717;--cream:#fff8ef;--muted:#777}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.topbar{background:#111;color:#fff;text-align:center;padding:9px 15px;font-size:13px;letter-spacing:.4px}.topbar b{color:#ffb15b}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #0000000c}.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-weight:1000;font-size:25px;letter-spacing:-1px}.logo span{color:var(--red)}.logo small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:2px}
+.navlinks{display:flex;gap:25px;font-weight:700;font-size:14px}.navlinks a:hover{color:var(--red)}.cart-btn,.primary{border:0;background:var(--red);color:white;border-radius:30px;padding:12px 19px;font-weight:800;box-shadow:0 7px 16px #e6392e30}.cart-btn span{background:white;color:var(--red);border-radius:50%;padding:3px 7px;margin-left:5px}
+.hero{background:linear-gradient(90deg,#111 0%,#171717ed 44%,#17171755 100%),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:510px;color:white;display:flex;align-items:center}.hero-inner{max-width:1160px;margin:auto;width:100%;padding:65px 22px}.eyebrow{color:#ffae59;text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:12px}.hero h1{font-size:clamp(43px,7vw,76px);line-height:.98;margin:18px 0;max-width:620px;letter-spacing:-3px}.hero h1 span{color:#ff8a24}.hero p{color:#eee;line-height:1.7;max-width:490px;font-size:16px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}.secondary{border:1px solid #ffffff80;background:transparent;color:white;border-radius:30px;padding:12px 20px;font-weight:800}.section{max-width:1160px;margin:auto;padding:75px 22px}.section-head{text-align:center;margin-bottom:34px}.section-head .eyebrow{color:var(--red)}.section-head h2{font-size:clamp(30px,4vw,43px);margin:10px 0}.section-head p{color:var(--muted);margin:0}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}.filter{border:1px solid #e5dcd2;background:white;border-radius:25px;padding:10px 18px;font-weight:700}.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #2b160c0b;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 15px 32px #2b160c15}.card img{width:100%;height:205px;object-fit:cover;display:block}.card-body{padding:18px}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.card h3{margin:0 0 8px;font-size:19px}.badge{font-size:10px;font-weight:800;background:#e8f6e9;color:#23833b;padding:5px 8px;border-radius:20px;white-space:nowrap}.badge.nonveg{background:#fff0e9;color:#c24b22}.desc{font-size:13px;color:#777;line-height:1.5;min-height:39px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-size:20px;font-weight:900}.add{border:0;background:#171717;color:white;border-radius:22px;padding:10px 15px;font-weight:800}.add:hover{background:var(--red)}
+.promo{background:#171717;color:#fff;border-radius:24px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden}.promo h2{font-size:clamp(26px,4vw,38px);margin:8px 0}.promo p{color:#ccc;margin-bottom:0}.promo .primary{white-space:nowrap}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature{background:#fff;padding:25px;border-radius:16px;text-align:center}.feature .icon{font-size:34px}.feature h3{margin:12px 0 7px}.feature p{color:#777;font-size:14px;line-height:1.6;margin:0}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{background:#fff;padding:24px;border-radius:16px}.stars{color:#f4a623;letter-spacing:2px}.review p{color:#666;line-height:1.6;font-size:14px}.review b{font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about img{width:100%;height:340px;object-fit:cover;border-radius:22px}.about p{color:#666;line-height:1.8}.contactbox{background:#fff;border-radius:20px;padding:30px;text-align:center}.contactbox p{color:#666;line-height:1.7}
+footer{background:#111;color:#fff;padding:40px 22px;text-align:center}footer .logo{display:inline-block}footer p{color:#aaa;font-size:13px}
+.cart-overlay{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;visibility:hidden;transition:.25s}.cart-overlay.show{opacity:1;visibility:visible}.drawer{position:fixed;z-index:41;right:-440px;top:0;width:min(420px,100%);height:100%;background:#fff;padding:24px;transition:.3s;display:flex;flex-direction:column;box-shadow:-10px 0 35px #0002}.drawer.show{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px}.drawer-head h2{margin:0}.close{border:0;background:#f3f3f3;border-radius:50%;width:35px;height:35px;font-size:20px}.cart-items{overflow:auto;flex:1;padding:12px 0}.empty{text-align:center;color:#888;padding:45px 10px}.cart-item{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.cart-item img{width:65px;height:58px;object-fit:cover;border-radius:10px}.cart-item h4{margin:0 0 5px;font-size:14px}.cart-item small{color:#777}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{border:0;background:#f2f2f2;width:24px;height:24px;border-radius:50%;font-weight:bold}.remove{border:0;background:none;color:#d33;font-size:12px}.cart-total{border-top:1px solid #eee;padding-top:16px}.total-line{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin-bottom:15px}.checkout{width:100%;border:0;background:#1e9b50;color:#fff;border-radius:10px;padding:14px;font-weight:900}.note{font-size:11px;color:#888;text-align:center;margin:10px 0 0}
+.modal{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{background:#fff;width:min(480px,100%);padding:26px;border-radius:18px;max-height:92vh;overflow:auto}.modal-box h2{margin:0 0 7px}.modal-box>p{color:#777;font-size:13px;margin:0 0 18px}.form-group{margin:12px 0}.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.form-group input,.form-group textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font:inherit}.form-group textarea{min-height:75px;resize:vertical}.form-actions{display:flex;gap:10px;margin-top:18px}.form-actions button{flex:1;padding:13px;border-radius:9px;font-weight:800}.cancel{border:1px solid #ddd;background:white}.send{border:0;background:#1e9b50;color:white}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#171717;color:#fff;padding:12px 20px;border-radius:30px;z-index:60;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.navlinks{display:none}.grid{grid-template-columns:repeat(2,1fr)}.reviews{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.hero{min-height:470px}.promo{align-items:flex-start;flex-direction:column}}
+@media(max-width:540px){.grid,.features,.reviews{grid-template-columns:1fr}.section{padding:55px 17px}.hero-inner{padding:55px 18px}.hero h1{letter-spacing:-2px}.card img{height:220px}.promo{padding:28px}.nav{padding:13px 16px}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">🍕 Freshly baked happiness! <b>Free delivery on orders above ₹499</b></div>
+<header><nav class="nav">
+<a class="logo" href="#home">PIZZA <span>BESTO</span><small>TASTE THE HAPPINESS</small></a>
+<div class="navlinks"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow">Hot • Fresh • Delicious</div>
+<h1>GOOD TIMES<br>CALL FOR <span>PIZZA!</span></h1>
+<p>Cheesy, delicious and baked fresh. Discover your favourite pizza and get it delivered straight to your door.</p>
+<div class="hero-actions"><a class="primary" href="#menu">ORDER NOW →</a><a class="secondary" href="#offers">Explore Offers</a></div>
+</div></section>
+<section class="section" id="menu">
+<div class="section-head"><div class="eyebrow">Made with love</div><h2>Explore Our Menu</h2><p>Find your perfect slice. Fresh ingredients, unforgettable taste.</p></div>
+<div class="categories"><button class="filter active" data-filter="all">All Pizzas</button><button class="filter" data-filter="veg">Veg</button><button class="filter" data-filter="nonveg">Non-Veg</button></div>
+<div class="grid" id="menuGrid"></div>
+</section>
+<section class="section" id="offers"><div class="promo"><div><div class="eyebrow">Limited time offer</div><h2>Make it a pizza party! 🎉</h2><p>Order more, enjoy more. Free delivery on orders above ₹499.</p></div><a class="primary" href="#menu">ORDER YOUR FAVOURITE</a></div></section>
+<section class="section"><div class="section-head"><div class="eyebrow">Why choose us?</div><h2>Good Pizza. Great Moments.</h2></div><div class="features">
+<div class="feature"><div class="icon">🍅</div><h3>Fresh Ingredients</h3><p>Quality ingredients and delicious toppings in every bite.</p></div>
+<div class="feature"><div class="icon">🔥</div><h3>Freshly Baked</h3><p>Prepared fresh and baked to deliver a lovely cheesy experience.</p></div>
+<div class="feature"><div class="icon">🛵</div><h3>Quick Delivery</h3><p>Easy ordering and convenient delivery right to your doorstep.</p></div>
+</div></section>
+<section class="section"><div class="section-head"><div class="eyebrow">Happy customers</div><h2>What People Say</h2></div><div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>“The pizza was delicious and loaded with toppings. Loved every bite!”</p><b>— Happy Customer</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>“Great taste, fresh and cheesy. Definitely ordering again.”</p><b>— Pizza Lover</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>“Easy to order and a perfect treat for the weekend.”</p><b>— Regular Customer</b></div>
+</div></section>
+<section class="section" id="about"><div class="about"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=85" alt="Freshly baked pizza"><div><div class="eyebrow">A little about us</div><h2>Welcome to Pizza Besto</h2><p>At Pizza Besto, we believe every great moment deserves great pizza. From classic favourites to loaded specials, our menu is made for sharing, celebrating and enjoying.</p><p>Choose your favourite, add it to your cart and place your order with us on WhatsApp.</p><a href="#menu" class="primary" style="display:inline-block">Explore Menu</a></div></div></section>
+<section class="section" id="contact"><div class="contactbox"><div class="eyebrow">We'd love to hear from you</div><h2>Contact Pizza Besto</h2><p>Have a question or want to place an order? Message us directly on WhatsApp.</p><a class="primary" href="https://wa.me/917217401262" target="_blank" rel="noopener">Chat on WhatsApp</a><p><b>WhatsApp:</b> +91 72174 01262</p><p style="font-size:12px">Restaurant address and opening hours can be added here.</p></div></section>
+</main>
+<footer><a class="logo" href="#home">PIZZA <span>BESTO</span><small>TASTE THE HAPPINESS</small></a><p>© <span id="year"></span> Pizza Besto. All rights reserved.</p><button class="secondary" style="margin-top:12px" onclick="adminLogin()">⚙ Admin Panel</button></footer>
+
+<div class="cart-overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your Cart 🛒</h2><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><div class="total-line"><span>Total</span><span id="cartTotal">₹0</span></div><button class="checkout" onclick="openCheckout()">PROCEED TO ORDER →</button><p class="note">WhatsApp will open with your order ready. Tap Send in WhatsApp to place it.</p></div></aside>
+
+<div class="modal" id="checkoutModal"><div class="modal-box"><h2>Complete Your Order</h2><p>Enter your details. Your order will open in WhatsApp for confirmation.</p>
+<form id="checkoutForm">
+<div class="form-group"><label for="customerName">Full name *</label><input id="customerName" required placeholder="Your name"></div>
+<div class="form-group"><label for="customerPhone">Mobile number *</label><input id="customerPhone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></div>
+<div class="form-group"><label for="customerAddress">Delivery address *</label><textarea id="customerAddress" required placeholder="House no., street, area, city, PIN code"></textarea></div>
+<div class="form-group"><label for="customerNote">Order note (optional)</label><input id="customerNote" placeholder="Any special instructions?"></div>
+<div class="form-actions"><button type="button" class="cancel" onclick="closeCheckout()">Cancel</button><button class="send" type="button" onclick="createWhatsAppOrder()">CREATE WHATSAPP ORDER</button></div>
+<div id="whatsappFallback" style="display:none;margin-top:16px;text-align:center">
+<p style="font-size:13px;color:#555">Your order is ready. Tap below to open WhatsApp:</p>
+<a id="whatsappOrderLink" href="#" target="_blank" rel="noopener" style="display:block;background:#1e9b50;color:white;padding:14px;border-radius:9px;font-weight:900">OPEN WHATSAPP</a>
+</div>
+</form></div></div>
+<div class="modal" id="adminModal"><div class="modal-box" style="width:min(850px,100%)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>🍕 Pizza Besto Admin</h2><button class="close" onclick="closeAdmin()">×</button></div>
+<p>Manage menu items and view orders saved on this browser.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0"><button class="primary" onclick="adminAddPizza()">+ Add Pizza</button><button class="secondary" style="color:#171717;border-color:#ddd" onclick="adminExportOrders()">Export Orders</button></div>
+<h3>Menu Management</h3><div id="adminMenuList" style="overflow:auto"></div>
+<h3 style="margin-top:25px">Orders received from this website</h3><div id="adminOrdersList" style="overflow:auto"></div>
+<p style="font-size:12px;color:#a33;margin-top:18px">Note: This simple admin panel stores data only in this browser/device. For a live multi-device admin panel, the website needs a secure backend/database.</p>
+</div></div>
+<div class="toast" id="toast">Added to cart!</div>
+<script>
+const WHATSAPP_NUMBER = "917217401262"; // Pizza Besto WhatsApp number with India country code
+const defaultPizzas = [
+{id:1,name:"Margherita",category:"veg",price:199,desc:"Classic cheese, rich tomato sauce and Italian herbs.",badge:"VEG",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Farmhouse",category:"veg",price:279,desc:"Onion, capsicum, tomato and golden cheese.",badge:"VEG",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Paneer Tikka",category:"veg",price:299,desc:"Spiced paneer, onion, capsicum and creamy cheese.",badge:"VEG",image:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Veggie Delight",category:"veg",price:249,desc:"A colourful mix of fresh veggies and herbs.",badge:"VEG",image:"https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Chicken Tikka",category:"nonveg",price:329,desc:"Juicy chicken tikka, onion and smoky flavour.",badge:"NON-VEG",image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"BBQ Chicken",category:"nonveg",price:349,desc:"BBQ chicken, cheese and a delicious smoky sauce.",badge:"NON-VEG",image:"https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=700&q=80"}
+];
+let pizzas = JSON.parse(localStorage.getItem("pizzaBestoMenu") || "null") || defaultPizzas;
+let cart=[];
+const ADMIN_PASSWORD = "2468"; // Change this PIN before giving the website to your client.
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function saveMenu(){localStorage.setItem("pizzaBestoMenu",JSON.stringify(pizzas));}
+function renderMenu(filter="all"){
+ const list=pizzas.filter(p=>filter==="all"||p.category===filter);
+ document.getElementById("menuGrid").innerHTML=list.map(p=>`<article class="card"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="card-body"><div class="card-top"><h3>${p.name}</h3><span class="badge ${p.category==="nonveg"?"nonveg":""}">${p.badge}</span></div><div class="desc">${p.desc}</div><div class="card-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">+ Add</button></div></div></article>`).join("");
+}
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderMenu(btn.dataset.filter)}));
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...pizzas.find(p=>p.id===id),qty:1});renderCart();showToast("Pizza added to cart!")}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function renderCart(){
+ const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById("cartCount").textContent=count;document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><img src="${x.image}" alt=""><div><h4>${x.name}</h4><small>${money(x.price)} each</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${x.id})">Remove</button></div>`).join(""):'<div class="empty">🍕<h3>Your cart is empty</h3><p>Add a delicious pizza to get started.</p></div>';
+}
+function openCart(){document.getElementById("drawer").classList.add("show");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("drawer").classList.remove("show");document.getElementById("overlay").classList.remove("show")}
+function openCheckout(){if(!cart.length){showToast("Please add a pizza first!");return}closeCart();document.getElementById("checkoutModal").classList.add("show")}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+function createWhatsAppOrder(){
+ if(!cart.length){showToast("Please add a pizza first!");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+ if(!name||!phone||!address){showToast("Please fill name, mobile and address.");return;}
+ if(!/^[0-9]{10}$/.test(phone)){showToast("Enter a valid 10-digit mobile number.");return;}
+ const lines=cart.map(x=>`• ${x.name} x ${x.qty} = ${money(x.price*x.qty)}`).join("\n");
+ const total=cart.reduce((sum,x)=>sum+x.price*x.qty,0);
+ const message=`🍕 *NEW ORDER - PIZZA BESTO*\n\n*Customer:* ${name}\n*Mobile:* ${phone}\n*Delivery Address:* ${address}\n\n*Order Details:*\n${lines}\n\n*Total: ${money(total)}*${note?`\n\n*Note:* ${note}`:""}\n\nPlease confirm my order.`;
+ const savedOrders=JSON.parse(localStorage.getItem("pizzaBestoOrders")||"[]");
+ savedOrders.unshift({id:Date.now(),date:new Date().toLocaleString("en-IN"),name,phone,address,note,items:cart.map(x=>({name:x.name,qty:x.qty,price:x.price})),total,status:"WhatsApp link created"});
+ localStorage.setItem("pizzaBestoOrders",JSON.stringify(savedOrders));
+ const whatsappUrl=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+ document.getElementById("whatsappOrderLink").href=whatsappUrl;
+ document.getElementById("whatsappFallback").style.display="block";
+ document.getElementById("whatsappFallback").scrollIntoView({behavior:"smooth",block:"center"});
+ showToast("Order ready! Now tap OPEN WHATSAPP.");
+}
+
+function adminLogin(){
+ const pin=prompt("Enter Pizza Besto Admin PIN:");
+ if(pin===null)return;
+ if(pin!==ADMIN_PASSWORD){alert("Wrong PIN. Please try again.");return;}
+ renderAdmin();document.getElementById("adminModal").classList.add("show");
+}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("show");}
+function renderAdmin(){
+ const menuBox=document.getElementById("adminMenuList");
+ menuBox.innerHTML=pizzas.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #eee;flex-wrap:wrap"><span><b>${p.name}</b> · ${p.category.toUpperCase()} · ${money(p.price)}</span><span><button onclick="adminEditPizza(${p.id})">Edit</button> <button onclick="adminDeletePizza(${p.id})" style="color:#c22">Delete</button></span></div>`).join("")||"No menu items yet.";
+ const orders=JSON.parse(localStorage.getItem("pizzaBestoOrders")||"[]");
+ document.getElementById("adminOrdersList").innerHTML=orders.length?orders.map(o=>`<div style="padding:12px;border:1px solid #eee;border-radius:10px;margin:8px 0"><b>Order #${o.id}</b> · ${o.date}<br><b>${o.name}</b> · ${o.phone}<br>${o.address}<br>${o.items.map(i=>`${i.name} × ${i.qty}`).join(", ")}<br><b>Total: ${money(o.total)}</b><br><small>Status: ${o.status} (check WhatsApp for customer confirmation)</small></div>`).join(""):'<p>No orders have been created on this browser yet.</p>';
+}
+function adminAddPizza(){
+ const name=prompt("Pizza name:");if(!name||!name.trim())return;
+ const price=Number(prompt("Price in rupees:","249"));if(!Number.isFinite(price)||price<=0){alert("Enter a valid price.");return;}
+ const category=(prompt("Type veg or nonveg:","veg")||"").toLowerCase();if(!["veg","nonveg"].includes(category)){alert("Category must be veg or nonveg.");return;}
+ const desc=prompt("Short description:","Delicious freshly baked pizza")||"Freshly baked pizza";
+ const image=prompt("Image URL (paste a public image link):", "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80")||"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80";
+ const id=Math.max(0,...pizzas.map(x=>x.id))+1;pizzas.push({id,name:name.trim(),price,category,desc,badge:category==="veg"?"VEG":"NON-VEG",image});saveMenu();renderMenu();renderAdmin();
+}
+function adminEditPizza(id){
+ const p=pizzas.find(x=>x.id===id);if(!p)return;
+ const name=prompt("Pizza name:",p.name);if(name===null)return;
+ const price=Number(prompt("Price in rupees:",String(p.price)));if(!Number.isFinite(price)||price<=0){alert("Invalid price.");return;}
+ const desc=prompt("Description:",p.desc);if(desc===null)return;
+ p.name=name.trim()||p.name;p.price=price;p.desc=desc;p.badge=p.category==="veg"?"VEG":"NON-VEG";saveMenu();renderMenu();renderAdmin();
+}
+function adminDeletePizza(id){if(!confirm("Delete this pizza from menu?"))return;pizzas=pizzas.filter(p=>p.id!==id);saveMenu();renderMenu();renderAdmin();}
+function adminExportOrders(){
+ const orders=JSON.parse(localStorage.getItem("pizzaBestoOrders")||"[]");if(!orders.length){alert("No orders to export.");return;}
+ const rows=[["Order ID","Date","Customer","Phone","Address","Items","Total","Status"],...orders.map(o=>[o.id,o.date,o.name,o.phone,o.address,o.items.map(i=>`${i.name} x ${i.qty}`).join("; "),o.total,o.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="pizza-besto-orders.csv";a.click();URL.revokeObjectURL(a.href);
+}
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderMenu();renderCart();
+</script>
+</body>
+</html>
